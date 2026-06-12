@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#170b2e">
+<title>Testimony with Domonique 2.0</title>
+<meta name="description" content="Faith-centered social network, Domonique 2.0 voice assistant, live stage, audience questions, and WebRTC room demo.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="side glass">
+    <div class="brand"><div class="logo">T</div><div><small>MediSyncD Technologies, LLC</small><h1>Testimony</h1><p>Powered by Domonique 2.0</p></div></div>
+    <button class="nav on" data-v="home">🏠 Home Wall</button>
+    <button class="nav" data-v="stage">🎥 Live Stage</button>
+    <button class="nav" data-v="ask">✨ Ask Domonique</button>
+    <button class="nav" data-v="studio">🎙️ Creator Studio</button>
+    <button class="nav" data-v="vault">🔐 Legacy Vault</button>
+    <button class="nav" data-v="safe">🛡️ Safety Desk</button>
+    <button class="nav" data-v="settings">⚙️ Owner Settings</button>
+    <div class="card">
+      <h3>Domonique Status</h3>
+      <p><span class="dot"></span><b id="status">Listening-ready</b></p>
+      <p class="muted">Say: <b>Domonique command open live stage</b></p>
+    </div>
+    <div class="card">
+      <h3>Founder Credit</h3>
+      <p class="muted">Created by Deacon Jason Allen Henderson. Inspired by God through Domonique Danielle Henderson.</p>
+    </div>
+  </aside>
+  <main>
+    <header class="top glass"><div><small>Your story. God’s glory.</small><h2 id="title">Home Wall</h2></div><div><button id="install" hidden>Install</button><button class="primary" id="voice">🎤 Start Domonique Voice</button></div></header>
+
+    <section id="home" class="view show">
+      <div class="grid">
+        <div class="glass pad">
+          <h2>Share a Testimony</h2>
+          <p class="muted">Write it, speak it, or let Domonique help shape it without taking away your voice.</p>
+          <textarea id="postText" placeholder="What has God done? What did you survive? What encouragement do you want to leave?"></textarea>
+          <div class="row">
+            <select id="kind"><option>Testimony</option><option>Praise Report</option><option>Prayer Request</option><option>Encouragement</option><option>Church Announcement</option></select>
+            <select id="privacy"><option>Public</option><option>Church</option><option>Family</option><option>Private</option></select>
+          </div>
+          <div class="row"><button id="helpPost">✨ Help me say it</button><button id="speakPost">🎙️ Speak testimony</button><button class="primary" id="publish">Publish</button></div>
+        </div>
+        <div class="glass pad domo">
+          <img src="./assets/domonique-avatar.svg" alt="Domonique 2.0">
+          <h2>Domonique 2.0</h2>
+          <p id="line">I am here to help preserve the testimony, protect the heart behind it, and encourage the audience with wisdom and care.</p>
+          <button class="ask" data-p="Help me write a short testimony from the heart.">Draft testimony</button>
+          <button class="ask" data-p="Help me prepare to go live and speak to the audience.">Prepare live</button>
+        </div>
+      </div>
+      <div class="glass pad stories"><h2>Testimony Stories</h2><div id="stories"></div></div>
+      <div id="feed" class="feed"></div>
+    </section>
+
+    <section id="stage" class="view">
+      <div class="stageGrid">
+        <div class="glass pad">
+          <div class="split"><div><small>Domonique ConnectD Room</small><h2>Domonique 2.0 Audience Stage</h2><p class="muted">Host testimony, answer audience questions, speak encouragement, and test camera/video room flow.</p></div><b id="stageState" class="badge">Offline</b></div>
+          <div class="videos">
+            <div class="tile domoTile"><img src="./assets/domonique-avatar.svg"><div class="bars"><i></i><i></i><i></i><i></i><i></i></div><h3>Domonique Host</h3><p id="cap">Standing by.</p></div>
+            <div class="tile"><video id="local" autoplay muted playsinline></video><div id="localEmpty" class="empty">Your camera preview</div><h3>Host Camera</h3></div>
+            <div class="tile"><video id="remote" autoplay playsinline></video><div id="remoteEmpty" class="empty">Audience guest video</div><h3>Remote Guest</h3></div>
+          </div>
+          <div class="row wrap"><button class="primary" id="startStage">▶️ Start Stage</button><button id="cam">📹 Camera/Mic</button><button id="screen">🖥️ Share Screen</button><button id="welcome">✨ Domonique Welcome</button><button class="danger" id="endStage">End Stage</button></div>
+        </div>
+        <div class="glass pad">
+          <h2>Audience Questions</h2>
+          <input id="qName" value="Audience Member" placeholder="Name">
+          <textarea id="qText" placeholder="Ask Domonique or the host a question..."></textarea>
+          <button class="primary" id="addQ">Submit Question</button>
+          <div id="questions"></div>
+        </div>
+      </div>
+      <div class="glass pad">
+        <h2>Manual WebRTC Connector</h2>
+        <p class="muted">No server required. Host creates offer, guest accepts, host accepts answer. This proves the video bridge until the production LiveKit/Supabase signaling layer is added.</p>
+        <div class="row wrap"><button id="offer">Host: Create Offer</button><button id="answer">Guest: Accept Offer</button><button id="takeAnswer">Host: Accept Answer</button><button id="copySignal">Copy Signal</button><button class="danger" id="resetPeer">Reset</button></div>
+        <textarea id="signal" placeholder="Copy/paste WebRTC offer or answer here."></textarea>
+      </div>
+    </section>
+
+    <section id="ask" class="view">
+      <div class="askGrid">
+        <div class="glass pad"><h2>Ask Domonique 2.0</h2><p class="muted">Voice-first testimony assistant, stage guide, faith encouragement, and approved command layer.</p><div id="chat" class="chat"></div><div class="chatrow"><textarea id="chatInput" placeholder="Ask Domonique, or say: Domonique command open live stage"></textarea><button id="dictate">🎙️</button><button class="primary" id="send">Send</button></div></div>
+        <div class="glass pad"><h2>Tools</h2><button class="tool ask" data-p="Turn my pain into a testimony without changing my voice.">Turn pain into testimony</button><button class="tool ask" data-p="Give safe faith encouragement for someone discouraged.">Encourage</button><button class="tool ask" data-p="Prepare a respectful church testimony.">Church testimony</button><button class="tool ask" data-p="Help host a live testimony room and introduce audience questions.">Host live room</button><p class="notice">Domonique can encourage, draft, summarize, and guide. She does not replace emergency services, medical care, legal counsel, or pastoral leadership.</p></div>
+      </div>
+    </section>
+
+    <section id="studio" class="view"><div class="grid"><div class="glass pad"><h2>Creator Studio</h2><input id="showTitle" value="Tonight's Testimony Room with Domonique 2.0"><textarea id="showTopic">Faith, healing, survival, encouragement, and what God brought us through.</textarea><button class="primary" id="runshow">Generate Run of Show</button><button id="saveShow">Save to Vault</button></div><div class="glass pad"><h2>Run of Show</h2><pre id="runOut"></pre></div></div></section>
+    <section id="vault" class="view"><div class="glass pad"><h2>Legacy Vault</h2><p class="muted">Private testimony drafts, saved posts, studio packets, prayers, and family legacy notes are stored locally until you connect Supabase.</p><button class="primary" id="export">Export Data</button><button id="importBtn">Import Data</button><input type="file" id="importFile" accept="application/json" hidden><button class="danger" id="clear">Clear Local Demo Data</button><div id="vaultList"></div></div></section>
+    <section id="safe" class="view"><div class="glass pad"><h2>Safety Desk</h2><p class="muted">Review posts, flag concerning content, and keep testimony sharing respectful.</p><div id="mods"></div></div></section>
+    <section id="settings" class="view"><div class="grid"><div class="glass pad"><h2>Owner Settings</h2><label>Owner Name</label><input id="owner"><label>Organization</label><input id="org"><label>Domonique Voice</label><select id="voiceSelect"></select><button class="primary" id="saveSettings">Save</button><button id="testVoice">Test Voice</button></div><div class="glass pad"><h2>Upgrade Path</h2><ul><li>Current: Vercel no-build PWA, voice, TTS, local feed, stage, manual WebRTC.</li><li>Next: Supabase realtime/auth/storage/moderation.</li><li>Next: LiveKit/Daily/Twilio for true group video rooms.</li><li>Next: private WhisperD + Domonique AI server routes.</li></ul></div></div></section>
+  </main>
+</div>
+<div id="toast"></div>
+<script src="./app.js"></script>
+</body>
+</html>

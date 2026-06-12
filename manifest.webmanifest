@@ -1,0 +1,18 @@
+{
+  "name": "Testimony with Domonique 2.0",
+  "short_name": "Testimony",
+  "description": "Faith-centered testimony social network with Domonique 2.0 voice, live stage, and community wall.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d071a",
+  "theme_color": "#170b2e",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
